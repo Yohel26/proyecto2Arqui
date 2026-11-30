@@ -64,8 +64,9 @@ tutoriales o videos (VID).
 - **Evidencia:** `results/e3/e3.csv`, `gemm_sve.dis`, `report/e3_vectorial.md`.
 
 ### Entrada 5 · 27/11/26 · Por qué SVE deja de escalar con N = 128
-- **Acción:** Comparé estadísticas de N = 64 y N = 128. Los ciclos bloqueados por
-  falta de MSHR pasan de ~36 k a ~155 k y la LSQ se llena con VL 1024.
+- **Acción:** Comparé estadísticas de N = 64 y N = 128. Con N = 64 la caché nunca se
+  bloquea por falta de MSHR; con N = 128 los ciclos bloqueados pasan de ~36 k con
+  VL 128 a ~155 k con VL 1024, y con VL 1024 la LSQ se llena (63 801 eventos).
 - **Necesidad:** Brecha 3 (competencia 4): la tabla mostraba el «qué» pero no el «por qué».
 - **Estrategia:** IA (significado de cada estadística) + COD (nombres de las
   estadísticas en `stats.txt`).
@@ -158,8 +159,7 @@ y se declara aquí.
 - **Herramienta:** Claude Code (asistente de programación de Anthropic).
 - **Para qué se usó:** escribir los scripts de E3 y E6, el modelo de costo, la
   refactorización de los benchmarks y sus pruebas, el primer borrador de los análisis
-  de E3 y E6, el borrador en LaTeX de mis secciones del informe, las diapositivas y el
-  guion del video, y la estructura de estos documentos de aprendizaje.
+  de E3 y E6.
 - **Cómo se verificó:**
   - Cada corrida de gem5 compara C contra una referencia en doble precisión; si no
     coincide, el programa termina con error y el script lo detecta.
