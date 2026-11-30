@@ -31,17 +31,17 @@ los plazos del grupo · (4) comunicación y colaboración · (5) aporte al infor
 
 ---
 
-## Evalúa: Julio Quesada Hernández · fecha:
+## Evalúa: Julio Quesada Hernández · 29/11/2026
 
 | Integrante | 1 | 2 | 3 | 4 | 5 | Total (/25) |
 |---|---|---|---|---|---|---|
-| Yohel | | | | | | |
-| Alejandro | | | | | | |
-| Julio (auto) | | | | | | |
+| Yohel | 5 | 5 | 5 | 5 | 5 | 25 |
+| Alejandro | 5 | 5 | 5 | 5 | 5 | 25 |
+| Julio (auto) | 5 | 5 | 5 | 5 | 5 | 25 |
 
-- **Yohel:**
-- **Alejandro:**
-- **Autoevaluación:**
+- **Yohel:** Preparó el entorno Docker con gem5 que utilizamos todos los integrantes, facilitando el desarrollo de los experimentos. Completó E3 y E6, colaboró en la organización del repositorio y el README, y explicó con claridad sus resultados en el video.
+- **Alejandro:** Desarrolló los experimentos E2 y E4, automatizó la extracción de métricas mediante scripts y realizó un análisis técnico de los resultados. Colaboró con el grupo y contribuyó al informe, la exposición y las conclusiones del proyecto.
+- **Autoevaluación:** Desarrollé y validé los benchmarks en C, realicé los experimentos E1 y E5 y colaboré en la integración de los resultados. También participé en la elaboración del informe, la presentación y la edición del video final.
 
 ---
 
