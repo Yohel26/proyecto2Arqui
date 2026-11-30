@@ -49,10 +49,10 @@ los plazos del grupo · (4) comunicación y colaboración · (5) aporte al infor
 
 | Integrante | 1 | 2 | 3 | 4 | 5 | Total (/25) |
 |---|---|---|---|---|---|---|
-| Yohel | | | | | | |
-| Julio | | | | | | |
-| Alejandro (auto) | | | | | | |
+| Julio | 5 | 5 | 5 | 5 | 5 | 25 |
+| Alejandro | 5 | 5 | 5 | 5 | 5 | 25 |
+| Yohel (auto) | 5 | 5 | 5 | 5 | 5 | 25 ||
 
-- **Yohel:**
-- **Julio:**
-- **Autoevaluación:**
+- **Yohel:** Preparó el entorno Docker utilizado por el grupo, completó E3 y E6 y mantuvo el README organizado y el repositorio con todos los documentos actualizados.
+- **Julio:** Preparó benchmarks para el grupo, completó E1 y E5 a tiempo y apoyó en el informe y realizó la edición de los videos.
+- **Autoevaluación:** Completé E2 y E4 con los scripts de métricas, expliqué claramente los resultados y cumplí con mi parte del informe y del video.
