@@ -2,22 +2,22 @@
 
 **Estudiante:** Yohel Alas Gómez · **Proyecto:** gem5 GEMM (EL4314)
 
-Fuentes consultadas el 28/11/26.
+Fuentes consultadas el 28/11/26; enlaces y afirmaciones verificados uno por uno el 29/11/26.
 
 ---
 
 ## Tecnología 1: Arm SME y SME2 (Scalable Matrix Extension)
 
-**Qué es.** Extensión de Armv9-A que se construye sobre SVE/SVE2. Agrega un arreglo
-de registros bidimensional llamado **ZA** e instrucciones que acumulan **productos
-externos** de dos vectores directamente en ese arreglo; por ejemplo, `FMOPA` en FP32
-calcula el producto externo de dos vectores de SVL/32 elementos [1], [2]. Igual que
+**Qué es.** Extensión de Armv9-A que se construye sobre SVE/SVE2. Agrega un almacenamiento
+bidimensional llamado **ZA**, que guarda bloques (*tiles*) de matrices, e instrucciones
+que acumulan el **producto externo** de dos vectores en uno de esos bloques [1]; por
+ejemplo, `FMOPA` calcula un producto externo en FP32 y lo suma al bloque [2]. Igual que
 SVE, es agnóstica a la longitud vectorial: el mismo código corre en hardware con
-distintas longitudes [3]. SME2 agrega instrucciones multivector que operan sobre grupos
-de registros Z y productos externos para matrices dispersas (1:2 y 2:4) [4].
+distintas longitudes [3]. SME2 agrega instrucciones multivector que operan sobre grupos de
+dos o cuatro registros Z a la vez [4].
 
 **Por qué importa.** Una multiplicación de matrices se puede escribir como una suma de
-productos externos: una columna de A por una fila de B, acumulada en un bloque de C [2].
+productos externos acumulados en un bloque de C [2].
 Eso es exactamente GEMM, el núcleo que se estudia en el proyecto y que domina el cómputo
 de las redes neuronales. Con SVE (E3), cada instrucción `fmla` actualiza **un vector** de
 una fila de C; con SME, una instrucción actualiza **un bloque completo** de C, con lo que
@@ -68,15 +68,15 @@ importancia de fijar versiones, como hicimos con gem5 v26.0.0.0 en el Docker.
 
 ## Referencias
 
-[1] Arm, «Arm Scalable Matrix Extension (SME) Introduction», Arm Community Blogs.
+[1] Z. Xiu, «Part 1: Arm Scalable Matrix Extension (SME) Introduction», Arm Community Blogs, 23 may. 2024.
 https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/arm-scalable-matrix-extension-introduction
 
-[2] Arm, «Arm Scalable Matrix Extension (SME) Introduction: Part 2», Arm Community Blogs.
+[2] Z. Xiu, «Part 2: Arm Scalable Matrix Extension (SME) Instructions», Arm Community Blogs, 24 jun. 2024.
 https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/arm-scalable-matrix-extension-introduction-p2
 
 [3] Arm, «SME», Arm Learning Insights. https://learn.arm.com/insights/sme/
 
-[4] Arm, «Part 4: Arm SME2 Introduction», Arm Community Blogs.
+[4] Z. Xiu, «Part 4: Arm SME2 Introduction», Arm Community Blogs, 4 nov. 2025.
 https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/part4-arm-sme2-introduction
 
 [5] gem5, «RELEASE-NOTES.md», versión 23.0 (Arm ISA improvements: FEAT_SME).
@@ -86,14 +86,15 @@ https://gem5.googlesource.com/public/gem5/+/refs/heads/develop/RELEASE-NOTES.md
 https://docs.riscv.org/reference/home/index.html
 
 [7] M. Perotti et al., «A “New Ara” for Vector Computing: An Open Source Highly Efficient
-RISC-V V 1.0 Vector Processor Design», arXiv:2210.08882, 2022.
+RISC-V V 1.0 Vector Processor Design», IEEE 33rd Int. Conf. on Application-specific Systems,
+Architectures and Processors (ASAP), 2022. arXiv:2210.08882.
 https://arxiv.org/abs/2210.08882
 
-[8] J. K. L. Lee, M. Jamieson, N. Brown y R. Jesus, «Test-driving RISC-V Vector hardware for HPC», ISC Workshops 2023, arXiv:2304.10319.
+[8] J. K. L. Lee, M. Jamieson, N. Brown y R. Jesus, «Test-driving RISC-V Vector hardware for HPC», First International Workshop on RISC-V for HPC (ISC 2023), arXiv:2304.10319.
 https://arxiv.org/abs/2304.10319
 
-[9] «Great Expectations: Benchmarking the Real-World Performance of RVV 1.0 in HPC»,
-arXiv:2608.28097, 2026. https://arxiv.org/abs/2608.28097
+[9] S. Nassyr et al., «Great Expectations: Benchmarking the Real-World Performance of RVV 1.0
+in HPC», International Workshop on RISC-V for HPC (ISC 2026), arXiv:2608.28097. https://arxiv.org/abs/2608.28097
 
 [10] Arm, «Multiplying matrices with SME2», Arm Learning Paths.
 https://learn.arm.com/learning-paths/cross-platform/multiplying-matrices-with-sme2/overview/

@@ -10,7 +10,7 @@ tutoriales o videos (VID).
 
 ---
 
-## Semana 1 — Entorno gem5 (brecha 1)
+## Entorno gem5 (brecha 1)
 
 ### Entrada 1 · 23/11/26 · Construir la imagen Docker con gem5
 - **Acción:** Escribí el Dockerfile que compila gem5 v26.0.0.0 para ARM con los
@@ -39,7 +39,7 @@ tutoriales o videos (VID).
 
 ---
 
-## Semana 2 — E3 vectorial (brecha 2)
+## E3 vectorial (brecha 2)
 
 ### Entrada 3 · 25/11/26 · Entender cómo se fija la longitud vectorial en gem5
 - **Acción:** Busqué cómo cambiar la VL de SVE en modo SE. No existe una opción de
@@ -96,7 +96,7 @@ tutoriales o videos (VID).
 - **Necesidad:** Elegir diseños con criterio (Hill y Marty, Amdahl) y que el presupuesto
   se valide solo.
 - **Estrategia:** IA + VID (repaso de la ley de Amdahl).
-- **Tiempo:** 30 mins
+- **Tiempo:** 1 hora 30 mins
 - **Resultado:** Plan validado por pruebas automáticas (`tests/test_cost.py`,
   `tests/test_e6_plan.py`).
 - **Evidencia:** commit `d4b58d5`.
@@ -115,27 +115,38 @@ tutoriales o videos (VID).
   los diseños multinúcleo convergen a ≈ 2390 µs por el cuello de botella de la L2.
 - **Evidencia:** `results/e6/e6.csv`, `report/e6_integracion.md`, `report/figures/e6_designs.png`.
 
-
 ---
 
 ## Cierre
 
-### Entrada 10 · 27/11/26 · Plan de aprendizaje y reflexión
-- **Acción:** Completé la matriz de competencias (AC1), esta bitácora y la reflexión (AC4).
+### Entrada 9 · 28/11/26 · Plan de aprendizaje y reflexión
+- **Acción:** Completé la matriz de competencias (AC1), la ficha de vigilancia (AC2),
+  esta bitácora y la reflexión (AC4).
 - **Necesidad:** Comparar mi nivel inicial con el final y evaluar mis estrategias.
-- **Estrategia:** IA (estructura de los documentos); los niveles y juicios son míos.
+- **Estrategia:** IA (estructura de los documentos); los niveles y los juicios son míos.
 - **Tiempo:** 30 mins
-- **Resultado:** Nivel promedio de 0.4 a 1.7 en las 12 competencias.
-- **Evidencia:** `aprendizaje/ac1_matriz_competencias.md`, `aprendizaje/ac4_reflexion.md`.
+- **Resultado:** Nivel promedio de 0.4 a 1.6 en las 12 competencias; las 3 brechas
+  prioritarias se cumplieron.
+- **Evidencia:** `AC_YohelAlasGomez/ac1_matriz_competencias.md`,
+  `AC_YohelAlasGomez/ac4_reflexion.md`.
 
-### Entrada 11 · __/11/26 · Informe IEEE y video 
-- **Acción:** Redactar las secciones de E3 y E6 del informe y presentar la propuesta E6
-  en el video.
+### Entrada 10 · 28/11/26–29/11/26 · Informe IEEE y video
+- **Acción:** Redacté las secciones de E3 y E6 del informe IEEE del grupo, preparé las
+  diapositivas de mi parte y el guion, y grabé mis bloques del video (E3, E6 y mi aporte
+  al aprendizaje continuo).
 - **Necesidad:** Entregables finales del grupo.
-- **Estrategia:** __
+- **Estrategia:** IA (borrador en LaTeX de las secciones, las diapositivas y el guion) +
+  COD (comparar cada número del texto contra `results/e3/e3.csv`,
+  `results/e1/e1.csv` y `results/e6/e6_summary.md`).
 - **Tiempo:** 2 horas
-- **Resultado:** __
-- **Evidencia:** __
+- **Resultado:** Secciones E3 y E6 con 3 figuras y 3 tablas. Problemas y soluciones:
+  - Una diapositiva comparaba 16 909 200 con 16 909 201 instrucciones, que son dos
+    conteos distintos; al revisar `e1.csv` se corrigió: la corrida escalar de E3 y la
+    de O3 en E1 ejecutan exactamente 16 909 200 instrucciones.
+  - El micrófono del audífono grababa un zumbido de fondo porque tenía la ganancia al
+    máximo (Mic Boost 3/3); se bajó la ganancia y se agregó supresión de ruido en OBS.
+- **Evidencia:** informe IEEE del grupo (editor LaTeX compartido) y video del grupo
+  (enlace en el informe).
 
 ---
 
@@ -147,25 +158,20 @@ y se declara aquí.
 - **Herramienta:** Claude Code (asistente de programación de Anthropic).
 - **Para qué se usó:** escribir los scripts de E3 y E6, el modelo de costo, la
   refactorización de los benchmarks y sus pruebas, el primer borrador de los análisis
-  de E3 y E6 y la estructura de estos documentos de aprendizaje.
+  de E3 y E6, el borrador en LaTeX de mis secciones del informe, las diapositivas y el
+  guion del video, y la estructura de estos documentos de aprendizaje.
 - **Cómo se verificó:**
   - Cada corrida de gem5 compara C contra una referencia en doble precisión; si no
     coincide, el programa termina con error y el script lo detecta.
   - 47 pruebas automáticas (`python3 -m unittest`) y corridas SMOKE=1 en gem5 pasan
     en ambas ramas.
----
-
-## Semana 4 — Cierre
-
-### Entrada 10 · 27/11/26 · Plan de aprendizaje y reflexión
-- **Acción:** Completé la matriz de competencias (AC1), esta bitácora y la reflexión (AC4).
-- **Necesidad:** Comparar mi nivel inicial con el final y evaluar mis estrategias.
-- **Estrategia:** IA (estructura de los documentos); los niveles y juicios son míos.
-- **Tiempo:** __ h
-
-  - La corrida escalar de E3 reproduce el número de instrucciones de E1 (16 909 200 vs.
-    16 909 201), lo que confirma que la configuración es la misma que usó Julio.
-  - El desensamblado después de la refactorización coincide con el original.
+  - La corrida escalar de E3 reproduce exactamente el número de instrucciones del O3
+    de E1 (16 909 200), lo que confirma que la configuración es la misma.
+  - El desensamblado de los núcleos después de la refactorización coincide con el
+    original (salvo un `nop` de relleno).
+  - Cada número del informe, las diapositivas y el guion se comparó contra los CSV de
+    `results/`.
 - **Qué decidí yo:** la división del trabajo, refactorizar el código común en lugar de
-  duplicarlo, separar el trabajo en ramas por experimento y defender la propuesta
-
+  duplicarlo y defender como recomendación
+  el diseño de costo 24 (4 núcleos, ancho 4, VL 512) en lugar del más rápido, porque
+  cuesta 25 % menos y solo es 2.9 % más lento.
