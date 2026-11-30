@@ -6,17 +6,17 @@
 
 **Descripción.** Mi parte del proyecto fue el entorno gem5/Docker, el experimento E3
 (SVE escalar vs. vectorial) y la integración E6 (propuesta bajo un presupuesto de costo
-32). Empecé sin haber usado nunca gem5, SVE, OpenMP ni Ruby: 9 de las 12 competencias
+32). Empecé sin haber usado nunca gem5, SVE, OpenMP ni Ruby: 8 de las 12 competencias
 de mi matriz estaban en 0.
 
 **Sentimientos.** Al inicio me sentí inseguro, porque cada parte dependía de otra que
 tampoco dominaba: no podía probar SVE sin un gem5 funcionando, ni proponer un diseño
-sin entender las estadísticas. En la última semana hubo presión por el tiempo, pero
+sin entender las estadísticas. Al final hubo presión por el tiempo, pero
 ver que las corridas pasaban la verificación me dio confianza en los resultados.
 
 **Evaluación.** Las tres brechas prioritarias se cumplieron: la imagen Docker la usa
 todo el grupo, el bucle SVE pasa la verificación con las cuatro VL y pude explicar con
-estadísticas por qué el speedup deja de escalar. Mi nivel promedio subió de 0.4 a 1.7.
+estadísticas por qué el speedup deja de escalar. Mi nivel promedio subió de 0.4 a 1.6 (de 5 a 19 puntos sumando las 12 competencias).
 
 | Competencia | Inicial | Final |
 |---|---|---|
@@ -46,10 +46,6 @@ o documentación para trabajar.
   de gem5 (entradas 1 y 2), pero no cubren SVE ni gem5 v26, por lo que después dejé de
   usarlos.
 
-Además, cambié de estrategia durante el proyecto: trabajé todo en `main` y luego tuve
-que separarlo en ramas por experimento (entrada 9). Hacerlo desde el inicio habría
-ahorrado tiempo y facilitado la revisión de los compañeros.
-
 **Conclusión.** Aprendo más rápido partiendo de código que ya funciona y modificándolo
 que leyendo teoría sola. La IA acelera mucho el trabajo, pero el aprendizaje solo
 ocurre cuando le pido que explique y luego compruebo yo mismo el resultado.
@@ -57,8 +53,7 @@ ocurre cuando le pido que explique y luego compruebo yo mismo el resultado.
 **Plan de acción.** Ante la próxima tecnología nueva: (1) empezar desde la primera
 semana, porque casi todo mi trabajo quedó concentrado al final; (2) hacer un ejemplo
 mínimo propio antes de pedirle código a la IA, y usarla más para explicar que para
-escribir; (3) usar una rama por tema desde el principio; (4) agregar documentación
-oficial (gem5, Arm ACLE) a mis estrategias, porque los videos se desactualizan.
+escribir; (3) agregar documentación oficial (gem5, Arm ACLE) a mis estrategias, porque los videos se desactualizan.
 
 **Aporte al video (2 min de aprendizaje continuo).** Qué necesitábamos: un entorno gem5
 común. Qué hicimos: una imagen Docker compartida y código común reutilizado. Qué

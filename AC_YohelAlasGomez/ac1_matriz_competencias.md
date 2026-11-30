@@ -6,7 +6,7 @@
 ayuda o consultando documentación · 3 = lo uso solo y puedo explicárselo a otra persona.
 
 Llene las columnas «Inicial» (cómo estaba al empezar el proyecto) y «Justificación»
-con un ejemplo concreto. La columna «Final» se llena en la semana 4 para AC4.
+con un ejemplo concreto. La columna «Final» se llena al cierre del proyecto para AC4.
 
 | # | Competencia | Inicial (0–3) | Justificación con ejemplo (inicial) | Final (0–3) | Evidencia (final) |
 |---|---|---|---|---|---|
@@ -28,10 +28,10 @@ con un ejemplo concreto. La columna «Final» se llena en la semana 4 para AC4.
 Elija las 3 competencias con menor nivel inicial que más afectan su parte (Entorno, E3, E6).
 Cada meta debe ser medible y tener fecha.
 
-| Brecha | Competencia (#) | Meta medible | Fecha límite | ¿Se cumplió? (semana 4) |
+| Brecha | Competencia (#) | Meta medible | Fecha límite | ¿Se cumplió? (al cierre) |
 |---|---|---|---|---|
 | 1 | 1 y 2 | Tener una imagen Docker con gem5 ARM (MESI y MOESI) que ejecute un programa en modo SE de manera correcta y que todo el grupo pueda descargar desde Docker Hub | 29/11/26 | Sí: imagen `yohel0926/gem5-gemm:v26-slim` publicada el 24/11/26 y usada por el grupo en E1–E6 |
-| 2 | 6 | Escribir un bucle GEMM con intrínsecos SVE (ACLE) que pase la verificación contra la referencia en gem5 con VL de 128, 256, 512 y 1024 bits | 29/11/26 | Sí: las 10 corridas de E3 pasan la verificación y el desensamblado contiene `whilelo`, `ld1w`, `fmla` y `st1w` (27/11/26) |
+| 2 | 6 | **(a) Implementación:** partiendo del GEMM SVE original de Julio, escribir el bucle interno con intrínsecos ACLE (`svwhilelt`, `svld1`, `svmla`, `svst1`) como una función reutilizable. **(b) Validación:** que ese bucle pase la verificación contra la referencia en gem5 con VL de 128, 256, 512 y 1024 bits y que el desensamblado contenga instrucciones SVE | 29/11/26 | Sí. (a) Función `axpy_row_f32` en `src/gemm_kernels.h`, usada por E3 y E6 (commit `cbb4a93`, 27/11/26). (b) Las 8 corridas SVE de E3 pasan la verificación y el desensamblado contiene `whilelo`, `ld1w`, `fmla` y `st1w` (27/11/26) |
 | 3 | 4 | Explicar con al menos 2 estadísticas de gem5 por qué el speedup de SVE deja de escalar con N = 128, y usarlo para justificar la propuesta de E6 | 29/11/26 | Sí: ciclos bloqueados por falta de MSHR y LSQ llena, en `report/e3_vectorial.md`; propuesta en `report/e6_integracion.md` (27/11/26) |
 
 ## Estrategias que planeo usar
