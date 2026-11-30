@@ -22,7 +22,7 @@ E1 y E6 se hacen entre todos.
 - `configs/` — configuraciones de gem5 y de E6
 - `scripts/` — corridas por experimento y extracción de métricas
 - `results/` — salidas de gem5 por corrida y CSV
-- `report/` — informe IEEE y figuras
+- `report/` — análisis de E3 y E6 (Markdown) y figuras del informe
 - `docker/` — recetas del entorno (Dockerfile y configuraciones de compilación de gem5)
 
 ## Entorno
@@ -77,14 +77,30 @@ de E6 y las tablas de E3 y E6. Las rutas SVE se validan en gem5 con `SMOKE=1`.
 | E5 | `bash scripts/docker.sh bash scripts/run_e5.sh` | `results/e5/e5.csv`, `e5_states.csv` |
 | E6 | `bash scripts/docker.sh bash scripts/run_e6.sh` | `results/e6/e6.csv`, `e6_summary.md` |
 
+Los resultados ya están en `results/`, así que al repetir un experimento:
+
+- E1, E2 y E4 sobrescriben su carpeta; E2 y E4 aceptan `N=64` (por defecto 128).
+- E3 se detiene si `results/e3` existe: use `FORCE=1` o `OUT_ROOT=otra/carpeta`.
+- E5 se detiene si `results/e5` existe: use `OUT_ROOT=results/e5_nuevo`.
+- E6 reutiliza las corridas que ya pasaron la verificación (`FORCE=1` las repite).
+
+E1, E2 y E4 se corrieron antes de extraer el código común a `gemm_common.h`. Al
+repetir E1 en un clon limpio se obtienen las mismas instrucciones y fallos de caché,
+y los ciclos difieren en menos de 0,01 % porque cambia la ubicación del código fuera
+de la ROI.
+
+Las variables se escriben antes del comando y `scripts/docker.sh` las pasa al
+contenedor, p. ej. `FORCE=1 bash scripts/docker.sh bash scripts/run_e3.sh`.
+
 Gráficos (en `report/figures/`):
 
     bash scripts/docker.sh python3 scripts/plot_results.py
     bash scripts/docker.sh python3 scripts/plot_e5.py
 
-Opciones de E3 y E6 (variables de entorno):
+Opciones de E3, E5 y E6 (variables de entorno):
 
-- `SMOKE=1`: validación rápida con N = 16 en `results/e3_smoke` o `results/e6_smoke`.
+- `SMOKE=1`: validación rápida con N = 16 en `results/e3_smoke`, `results/e5_smoke`
+  o `results/e6_smoke` (menos de un minuto por experimento).
 - `JOBS=n`: simulaciones simultáneas (4 por defecto; cada una usa ~1 GB de RAM).
 - `FORCE=1`: repite corridas existentes. E6 reutiliza las corridas que ya pasaron
   la verificación, así que se puede reanudar si se interrumpe.
