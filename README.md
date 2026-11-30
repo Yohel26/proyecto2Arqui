@@ -6,6 +6,12 @@ EL4314 Arquitectura de Computadores · TEC · II semestre 2026
 Exploración de arquitectura en gem5 (ARM, modo SE) para minimizar el tiempo de
 C = A × B bajo el presupuesto Costo = Nnúcleos × (Wissue/2 + VL/128) ≤ 32.
 
+## Entregables
+
+- **Video de conclusiones:** https://youtu.be/DplJmeswO0Y
+- **Informe IEEE:** [`report/informe.pdf`](report/informe.pdf)
+- **Diapositivas del video:** [`report/presentacion.pdf`](report/presentacion.pdf)
+
 ## Integrantes
 
 | Integrante | Responsabilidades |
@@ -24,6 +30,8 @@ E1 y E6 se hacen entre todos.
 - `results/` — salidas de gem5 por corrida y CSV
 - `report/` — análisis de E3 y E6 (Markdown), figuras, informe IEEE (`informe.pdf`) y diapositivas del video (`presentacion.pdf`)
 - `docker/` — recetas del entorno (Dockerfile y configuraciones de compilación de gem5)
+- `AC_*/` — aprendizaje continuo de cada integrante (AC1–AC4)
+- `coevaluacion/` — formulario de coevaluación del grupo
 
 ## Entorno
 
