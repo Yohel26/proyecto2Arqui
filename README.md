@@ -22,7 +22,7 @@ E1 y E6 se hacen entre todos.
 - `configs/` — configuraciones de gem5 y de E6
 - `scripts/` — corridas por experimento y extracción de métricas
 - `results/` — salidas de gem5 por corrida y CSV
-- `report/` — análisis de E3 y E6 (Markdown) y figuras del informe
+- `report/` — análisis de E3 y E6 (Markdown), figuras del informe y diapositivas del video (`presentacion.pdf`)
 - `docker/` — recetas del entorno (Dockerfile y configuraciones de compilación de gem5)
 
 ## Entorno
