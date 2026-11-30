@@ -82,7 +82,7 @@ https://developer.arm.com/community/arm-community-blogs/b/architectures-and-proc
 https://www.gem5.org/documentation/general_docs/full_system/
 
 [4] OpenMP Architecture Review Board, «OpenMP Application Programming Interface, Version 5.2», 2021.
-https://www.openmp.org/specifications/
+https://www.openmp.org/
 
 [5] LLVM Project, «OpenMP Support in Clang: GPU Offloading».
 https://clang.llvm.org/docs/OpenMPSupport.html
@@ -94,7 +94,7 @@ https://arxiv.org/abs/2202.05890
 https://gem5bootcamp.github.io/gem5-bootcamp-env/
 
 [8] OpenMP Architecture Review Board, «OpenMP 5.2 API Reference Guide».
-https://www.openmp.org/wp-content/uploads/OpenMP-5.2-Reference-Guide.pdf
+https://www.openmp.org/
 
 [9] M. D. Hill y M. R. Marty, «Amdahl's Law in the Multicore Era», *IEEE Computer*, vol. 41, n.º 7, pp. 33–38, 2008.
 https://doi.org/10.1109/MC.2008.209
