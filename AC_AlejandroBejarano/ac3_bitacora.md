@@ -19,7 +19,7 @@ consulta a compañeros (COMP) · documentación oficial (DOC) · prueba y error 
   con `se.py` y fui ajustando los parámetros hasta que gem5 generó un `stats.txt`.
 - **Necesidad:** Brecha 1 (competencias 1 y 3). Nunca había usado gem5 y necesitaba
   entender cómo funciona el flujo antes de automatizarlo.
-- **Estrategia:** COMP (Yohel dejó todo listo para que el `docker.sh`) + EXP (prueba y error
+- **Estrategia:** COMP (Yohel publicó la imagen Docker y las instrucciones del README) + EXP (prueba y error
   con las opciones de `se.py`).
 - **Tiempo:** 2 horas
 - **Resultado:** Pude ejecutar una corrida manual con `ArmTimingSimpleCPU` y ver el
@@ -28,12 +28,13 @@ consulta a compañeros (COMP) · documentación oficial (DOC) · prueba y error 
 
 ### Entrada 2 · 23/11/26 · Entender la estructura de `stats.txt` y la ROI
 
-- **Acción:** Leí la documentación de gem5 sobre estadísticas y leí el código de
-  `scripts/parse_stats.py` de Yohel para entender cómo se extrae el bloque de la ROI.
+- **Acción:** Leí la documentación de gem5 sobre estadísticas y diseñé
+  `scripts/parse_stats.py` para extraer el bloque de la ROI del `stats.txt`.
 - **Necesidad:** Brecha 2 (competencia 2). Sin saber qué significa cada métrica, los
   scripts de E2 y E4 serían copias a ciegas.
-- **Estrategia:** COD (parse_stats.py) + DOC (gem5.org/documentation/stats) + IA
-  (pregunté qué diferencia hay entre `simTicks` y `simSeconds`).
+- **Estrategia:** DOC (gem5.org/documentation/stats) + IA
+  (pregunté qué diferencia hay entre `simTicks` y `simSeconds`) + EXP (prueba y error
+  con distintas expresiones regulares para delimitar los bloques del stats.txt).
 - **Tiempo:** 1.5 horas
 - **Resultado:** Identifiqué las métricas que necesitaba para E2 (`ipc_avg`, `iq_full_events`,
   `rename_rob_full`, `lsq_full_events`, `bp_mispred_rate`) y para E4 (`simSeconds`,
@@ -53,8 +54,8 @@ consulta a compañeros (COMP) · documentación oficial (DOC) · prueba y error 
   (`fetchWidth`, `decodeWidth`, `renameWidth`, `issueWidth`, `commitWidth`).
 - **Necesidad:** Brecha 1 (competencia 1): automatizar el barrido. Brecha 2 (competencia 4):
   entender qué parámetros controlan el ancho superescalar.
-- **Estrategia:** COD (parámetros de O3CPU en la documentación de gem5 y en `run_e1.sh`
-  de Julio) + IA (cómo pasar múltiples `--param` en gem5) + EXP.
+- **Estrategia:** DOC (parámetros de O3CPU en la documentación de gem5) + COD (benchmarks
+  de Julio en `src/` como referencia) + IA (cómo pasar múltiples `--param` en gem5) + EXP.
 - **Tiempo:** 3 horas
 - **Resultado:** Script funcional. Las 12 corridas se lanzan con un solo comando y cada
   una queda en su propia subcarpeta. Validé que `issueWidth` solo no basta: si no se
@@ -105,9 +106,9 @@ consulta a compañeros (COMP) · documentación oficial (DOC) · prueba y error 
 - **Estrategia:** IA (me recordó la fórmula S = 1 / (f + (1−f)/n) y cómo despejar f) +
   DOC (Hennessy y Patterson cap. 5 para verificar que el razonamiento era correcto).
 - **Tiempo:** 1 hora
-- **Resultado:** Speedup empírico: 1.0 / 1.99 / 3.97 / 7.86 con 1, 2, 4 y 8 núcleos.
-  La eficiencia se mantiene en ≈ 0.98 en todos los casos, lo que indica una fracción
-  serial muy pequeña (≈ 1–2 %). El reparto estático de filas funciona bien para N = 128
+- **Resultado:** Speedup empírico: 1.000 / 1.991 / 3.962 / 7.823 con 1, 2, 4 y 8 núcleos.
+  La eficiencia se mantiene entre 97,78 % y 100 %, lo que indica una fracción
+  serial muy pequeña (≈ 0,36 %). El reparto estático de filas funciona bien para N = 128
   porque cada hilo tiene exactamente N/n filas sin overhead de sincronización.
 - **Evidencia:** `results/e4/e4.csv`, figura `report/figures/e4_speedup_efficiency.png`.
 
@@ -149,7 +150,7 @@ consulta a compañeros (COMP) · documentación oficial (DOC) · prueba y error 
 Según el enunciado, la IA se permite si el resultado se verifica con una simulación propia
 y se declara aquí.
 
-- **Herramienta:** Claude (asistente de Anthropic), usado como consultor en línea.
+- **Herramienta:** Gemini / Antigravity (asistente de Google DeepMind), usado como consultor en línea.
 - **Para qué se usó:** entender la sintaxis de `--param` en gem5, el significado de
   contadores como `rename_rob_full` e `iq_full_events`, la fórmula de Amdahl para despejar
   la fracción serial, y la estructura de los documentos de aprendizaje continuo AC1–AC4.

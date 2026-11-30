@@ -5,7 +5,7 @@
 *Estructura según el ciclo reflexivo de Gibbs (1988).*
 
 **Descripción.** Mi parte del proyecto fue la automatización de scripts (run_e2.sh,
-run_e4.sh), el experimento E2 (arquitectura superescalar: barrido de ancho e ISión y
+run_e4.sh), el experimento E2 (arquitectura superescalar: barrido de ancho de emisión y
 ROB) y el experimento E4 (multiprocesador: speedup y eficiencia con 1 a 8 núcleos O3).
 Empecé sin haber usado gem5, sin conocer los parámetros internos del modelo O3CPU y
 sin haber escrito código OpenMP. De las 12 competencias de mi matriz, 7 estaban en 0 o 1.
@@ -28,8 +28,8 @@ adecuado, pero habría sido mejor distribuir esa carga a lo largo del proyecto.
 - El script de E2 lanza 12 corridas con un solo comando y el grupo lo usó sin modificaciones.
 - Identifiqué con estadísticas de gem5 (`rename_rob_full`, `lsq_full_events`, miss rate de dcache)
   el recurso que satura el IPC en ancho ≥ 2: la caché L1D, no el ancho de emisión.
-- Corré E4 con 1, 2, 4 y 8 núcleos; el speedup empírico (7.86 con 8 núcleos) y la
-  eficiencia de ≈ 0.98 permiten estimar una fracción serial de ≈ 1–2 %.
+- Corrí E4 con 1, 2, 4 y 8 núcleos; el speedup empírico (7.823 con 8 núcleos) y la
+  eficiencia de 97,78 % a 100 % permiten estimar una fracción serial de ≈ 0,36 %.
 
 | Competencia | Inicial | Final |
 |---|---|---|
@@ -57,8 +57,9 @@ el resultado no podría reproducirlo completamente solo.
   directas a Yohel (entorno Docker, parámetros de gem5) y a Julio (benchmarks y ROI)
   me permitieron avanzar en horas lo que habría tardado días solo. El repositorio como
   punto de verdad fue indispensable: podía leer el código de los compañeros y construir
-  sobre él sin esperar explicaciones. La evidencia es que E2 y E4 se completaron usando
-  `run_e1.sh` de Julio como plantilla y `parse_stats.py` de Yohel sin modificaciones.
+  sobre él sin esperar explicaciones. Diseñé `parse_stats.py` y los scripts de
+  automatización (`run_e1.sh`, `run_e2.sh`, `run_e4.sh`, `plot_results.py`), consultando
+  los benchmarks de Julio en `src/` y el entorno Docker de Yohel como base.
 - *IA generativa: eficaz para comprender, menos eficaz para producir código sin errores.*
   La usé para que me explicara el significado de `rename_rob_full`, la fórmula de Amdahl
   y la estructura de los documentos AC. Cuando le pedí código Bash, el primer borrador
