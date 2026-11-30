@@ -8,5 +8,10 @@ IMAGE="${IMAGE:-yohel0926/gem5-gemm:v26-slim}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TTY=()
 [[ -t 0 && -t 1 ]] && TTY=(-it)
-exec docker run --rm "${TTY[@]}" --user "$(id -u):$(id -g)" -e HOME=/tmp \
+# Pasa al contenedor las opciones de los scripts que estén definidas.
+ENV=()
+for v in SMOKE JOBS FORCE OUT_ROOT SIZES FILTER PLAN N; do
+    [[ -n "${!v:-}" ]] && ENV+=(-e "$v=${!v}")
+done
+exec docker run --rm "${TTY[@]}" --user "$(id -u):$(id -g)" -e HOME=/tmp "${ENV[@]}" \
     -v "$REPO":/work -w /work "$IMAGE" "$@"
